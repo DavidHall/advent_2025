@@ -1,3 +1,5 @@
+open String
+
 let file = "./input.txt"
 
 (* let input = [
@@ -24,26 +26,16 @@ let lines_from_files filename =
   lines_from_files_aux (open_in filename) [] 
 
 type direction = 
-        | Left 
-        | Right
+  | Left 
+  | Right
 
+let split_instruction instruction =    
+        let count = int_of_string (sub instruction 1 ((length instruction) - 1)) in
 
-(* let direction_string d =
-        match d with
-        | Left -> "Left"
-        | Right -> "Right" *)
-
-let split_instruction instruction =
-        let l = String.length instruction in    
-
-        if (String.starts_with ~prefix:"L" instruction) then                
-                (Left, int_of_string (String.sub instruction 1 (l - 1)))
+        if (starts_with ~prefix:"L" instruction) then                
+          (Left, count)
         else
-                (Right, int_of_string(String.sub instruction 1 (l - 1)))
-
-(* let get_direction d =
-  match d with
-  (a, _) -> a *)
+          (Right, count)
 
 (* let apply_instruction_part_1 inst position =
   match inst with
@@ -75,11 +67,6 @@ let solver instructions =
     match insts with
     | h :: rest ->
       let (div,n) = apply_instruction h position in
-
-      (* Printf.printf "Current pos: %i, Current div: %i, Total: %i\n" n div (count_zeros + div); *)
-      (* if n = 0 then
-        solver_aux rest n (count_zeros + div)      
-      else *)
         solver_aux rest n (count_zeros + div)     
     | [] -> count_zeros in 
 
@@ -92,9 +79,6 @@ let () =
 
   let result = solver result_int in      
   
-
   Printf.printf "%i\n" result
-  (*|> List.map (get_direction)
-  |> List.map (direction_string)
-  |> List.iter (Printf.printf "%s\n")*)
+
 
